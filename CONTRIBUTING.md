@@ -1,33 +1,45 @@
 # 贡献指南 · Contributing
 
-感谢你愿意补充提示词！本项目欢迎任何人提交实用的中文 Prompt。
+欢迎补充提示词！本项目是**深度专业版**，坚持少而精：一条好提示词胜过十条一句话提纲。
 
-## 怎么贡献一条提示词
+## 质量标准（必须满足）
 
-1. Fork 本仓库
-2. 编辑 `prompts-data.js`（或同步编辑 `prompts.json`），在数组末尾追加一条：
+1. **长度**：提示词正文不少于 **350 个汉字**，一般在 400–900 字之间
+2. **6 段式结构**：正文必须依次包含以下标题，每个只出现一次：
+   - `【角色】`：具体的专家身份、经验，以及使用的专业方法或框架
+   - `【输入信息】`：用 `{{变量名}}` 标出需要用户填写的内容，并说明填什么；写明“信息不足先问我，最多3个问题”
+   - `【工作步骤】`：3–6 个编号步骤（`1.` `2.` …）
+   - `【输出格式】`：明确的输出结构、表格列、字数或版本数量
+   - `【质量自检】`：AI 回答前要核对的检查清单
+   - `【约束与避坑】`：平台规则、合规红线、不能编造的内容；法律/医疗/心理/理财类必须有免责声明
+3. **原创**：自己写，不要整段复制别人的提示词合集
+4. **不重复**：与已有提示词的场景明显不同，不要只把同一个模板换几个名词
+5. **真实合规**：不得诱导编造数据、虚假宣传、违法违规或伤害他人
 
-```js
+## 数据格式
+
+在 `prompts.json` 和 `prompts-data.js` 中（两者内容必须一致）添加：
+
+```json
 {
-  "id": "x99",          // 唯一编号，不要和已有重复
-  "title": "简短标题",
-  "category": "写作与文案", // 使用已有分类名，或提 Issue 申请新分类
+  "id": "xhs09",
+  "title": "简短明确的标题",
+  "category": "使用已有分类名",
+  "level": "入门 / 进阶 / 专业",
   "tags": ["标签1", "标签2"],
-  "prompt": "完整提示词正文，需要用户填写的地方用【占位符】标出",
-  "tip": "一行使用小贴士"
+  "scenario": "一句话：什么时候用",
+  "example": "变量1=……；变量2=……（用户可以怎么填）",
+  "prompt": "【角色】\n……\n\n【输入信息】\n……",
+  "tip": "真正有用的使用技巧：拿到结果后怎么追问、怎么迭代"
 }
 ```
 
-3. 本地用浏览器打开 `index.html`，确认能搜到、能复制
-4. 提交 Pull Request，简要说明适用场景
+## 提交前自查
 
-## 质量要求
-
-- **原创**：请写你自己的提示词，不要整段粘贴受版权保护的合集
-- **实用**：针对真实场景，占位符要清楚
-- **中文优先**：面向中文用户；角色扮演类可中英混排
-- **安全合规**：不要诱导违法、欺诈、医疗夸大承诺等内容
+- 用浏览器打开 `index.html`，确认能搜到、详情页显示正常、能复制
+- 字数不少于 350 个汉字，6 个标题齐全，至少有 1 个 `{{变量}}`
+- 提交 Pull Request，简要说明适用场景
 
 ## English
 
-Add a prompt object to `prompts-data.js` / `prompts.json`, open `index.html` locally to verify, then open a PR. Keep prompts original, practical, and China-scenario friendly.
+Contributions must meet the quality bar: at least 350 Chinese characters, and the six required sections (【角色】【输入信息】【工作步骤】【输出格式】【质量自检】【约束与避坑】) with at least one `{{variable}}`. Each entry also needs `scenario`, `example`, and `tip`. Keep `prompts.json` and `prompts-data.js` in sync.
