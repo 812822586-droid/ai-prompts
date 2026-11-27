@@ -1,6 +1,6 @@
 # AI 提示词大全 · 深度专业版
 
-> **102 条**原创中文专业提示词。不是一句话提纲，每条都写清楚 AI 扮演谁、你要提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。复制、填空、发给 AI，就能直接拿到可用的结果。
+> **136 条**原创中文专业提示词（含 **34 条 AI 动漫视频 / AI 视频场景与动作**专项提示词）+ **167 词「动作与运镜词库」**。不是一句话提纲，每条都写清楚 AI 扮演谁、你要提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。复制、填空、发给 AI，就能直接拿到可用的结果。
 
 **在线使用：** [https://812822586-droid.github.io/ai-prompts/](https://812822586-droid.github.io/ai-prompts/)
 
@@ -14,11 +14,15 @@
 |---|---|---|
 | ![桌面端](screenshots/desktop.png) | ![详情页](screenshots/detail.png) | ![手机端](screenshots/mobile.png) |
 
+| AI 视频提示词详情（热血动漫打斗镜头） | 动作与运镜词库 | 手机端词库 |
+|---|---|---|
+| ![AI视频提示词](screenshots/detail-video.png) | ![词库](screenshots/lexicon.png) | ![手机词库](screenshots/mobile-lexicon.png) |
+
 ## 为什么是“深度专业版”
 
-旧版有 690 条，但平均每条只有 53 个字，更像提纲，AI 拿到后只能自己猜，结果往往很平淡。这一版把数量砍到 102 条，把每条都重写成完整的专业提示词：
+旧版有 690 条，但平均每条只有 53 个字，更像提纲，AI 拿到后只能自己猜，结果往往很平淡。这一版先把数量砍到 102 条，再专项补充 34 条 AI 视频提示词（共 136 条），把每条都重写成完整的专业提示词：
 
-- **字数**：每条 450–730 个汉字，平均 553 字
+- **字数**：每条 450–926 个汉字，平均 567 字
 - **结构**：每条都有固定的 6 个部分（见下表）
 - **可填写**：需要你提供的信息都用 `{{变量}}` 标出，网页上黄色高亮；信息不够时，AI 会先问你最多 3 个问题
 - **有示例**：每条附一个“填写示例”，告诉你变量可以怎么填
@@ -47,11 +51,31 @@
 | 求职面试 | 7 | 简历按岗位JD精准优化、Boss直聘打招呼与求职信、面试自我介绍（1分钟/3分钟）、AI模拟面试官（逐题追问与点评）、薪… |
 | 学习与考试 | 6 | 费曼学习法私人导师、考试倒排复习计划、错题深度分析与举一反三、英语口语陪练与纠错、论文与报告写作辅导（不代写）、长文档/… |
 | 教师备课 | 5 | 新课标教案设计、分层练习与试卷命题、学生期末评语（个性化）、课堂互动活动与游戏化设计、家长会发言稿与家校沟通… |
-| AI绘画与AI视频 | 10 | 电商产品主图AI绘画提示词、小红书封面与海报（含中文字）、AI角色形象设定与一致性、Logo与品牌视觉AI设计、AI绘画… |
+| AI绘画 | 5 | 电商产品主图AI绘画提示词、小红书封面与海报（含中文字）、AI角色形象设定与一致性、Logo与品牌视觉AI设计、AI绘画… |
+| AI动漫视频 | 9 | AI漫剧/短剧系列分集分镜、热血动漫打斗镜头（拆招分镜）、日系赛璐璐角色动态镜头、国风仙侠御剑与法术镜头、唯美动画风景空… |
+| AI视频场景 | 10 | 15秒AI短视频分镜脚本、城市夜景氛围镜头、自然风光航拍大片、室内居家生活感镜头、商品展示广告镜头（旋转/特写/卖点）、… |
+| AI视频动作与运镜 | 15 | AI视频单镜头提示词（可灵/即梦/Seedance）、图生视频运镜与动作控制、人物行走/奔跑/转身基础动作、对话与表情微… |
+| AI视频工具箱 | 5 | AI视频生成翻车诊断与修复、中文画面描述→各平台优化版提示词转换器、首尾帧过渡视频设计、多镜头角色与商品一致性工作流、有… |
 | 编程与AI工具 | 7 | 不会编程也能做网页/小工具、报错信息排查（小白版）、Python自动化办公脚本、代码逐行讲解（给完全不懂的人）、给AI编… |
 | 数据分析与产品创业 | 8 | 表格数据分析与洞察报告、调查问卷设计与结果分析、竞品分析报告、用户访谈提纲与需求洞察、一页纸商业计划（精益画布）、产品定… |
 | 法律与合同 | 5 | 合同风险审查（签字前必看）、劳动纠纷维权与仲裁准备、消费维权投诉信（12315/平台）、租房合同与押金纠纷处理、欠款催收… |
 | 健康理财与生活 | 6 | 体检报告通俗解读（附就医建议）、个性化减脂/健身计划、家庭理财规划与记账诊断、情绪疏导与心理陪伴、亲子沟通与育儿问题顾问… |
+
+## AI 视频专区（动漫 / 场景 / 动作 / 运镜）
+
+原来的「AI绘画与AI视频」拆成 5 个分类：**AI绘画（5）**、**AI动漫视频（9）**、**AI视频场景（10）**、**AI视频动作与运镜（15）**、**AI视频工具箱（5）**。
+
+- **动漫风格**：热血打斗拆招分镜、日系赛璐璐、国风仙侠、唯美风景空镜、校园青春、Q版萌宠、3D国漫、小说推文转分镜、AI漫剧分集
+- **场景**：城市夜景、自然航拍、居家生活、商品广告、美食特写、科幻、古风建筑、天气四季延时，以及**本地门店服务过程镜头包**（理发/美甲/按摩等）
+- **动作**：行走奔跑转身、对话微表演、舞蹈、体育慢动作、手部交互、情绪转变、车辆、动物、变身、人群群像
+- **运镜与转场**：运镜选择器、希区柯克变焦/FPV/一镜到底、转场设计
+- **工具箱**：中文描述→各平台版本转换器、首尾帧过渡、多镜头角色/商品一致性、有声视频（台词/对口型/音效）、翻车诊断
+
+每条的【输出格式】都会直接产出**可粘贴的提示词**：中文版（可灵/即梦/万相）、英文版（Runway/Vidu/Veo）、海螺方括号运镜指令版，并附时长、画幅、运镜、运动幅度和需要避免的画面。
+
+**动作与运镜词库**：网页右上角点「📖 词库」，167 个中英对照词，分 7 组（运镜 28、景别与视角 20、人物动作 34、表情与情绪 22、光线与氛围 25、动漫与画风 22、转场与特效 16），可搜索、按组筛选、一键复制中文或英文。数据文件：`lexicon-data.js`。
+
+平台写法参考了各平台公开的官方提示词指南（可灵、火山引擎即梦 Seedance、MiniMax 海螺、Vidu、Runway Gen-4、Google Veo、阿里云通义万相）和社区实测经验，内容为原创改写；平台功能更新较快，参数以各平台当前说明为准。
 
 ## 怎么用
 
@@ -108,10 +132,12 @@
 ## 数据文件
 
 - `prompts.json`：全部提示词（JSON），与 `prompts-data.js` 内容一致
+- `lexicon-data.js`：动作与运镜词库（字段 `g` 分组、`zh` 中文、`en` 英文、`d` 效果说明）
 - 每条字段：`id`、`title`、`category`、`level`（入门/进阶/专业）、`tags`、`scenario`、`example`、`prompt`、`tip`
 
 ## 更新日志（CHANGELOG）
 
+- **2026-11-27 · AI 视频专项扩充**：新增 34 条 AI 动漫视频、AI 视频场景、动作与运镜、工具箱提示词（总数 136 条，18 个分类，平均 567 字）；把「AI绘画与AI视频」拆成 5 个分类；新增 167 词「动作与运镜词库」（中英对照、搜索、分组筛选、一键复制）。所有视频提示词都会输出可直接粘贴的分平台版本（可灵/即梦/海螺/Vidu/Runway/Veo），并附时长、画幅、运镜、运动幅度和避坑词。
 - **2026-11-27 · 深度专业版**：从 690 条简短提纲精简重写为 102 条深度专业提示词。旧版平均每条只有 53 字，太单薄，AI 拿到后只能自己猜，结果不专业。新版坚持“少而精”：合并重复、删掉凑数的条目，按真实高频场景重新整理成 14 个分类；每条都重写为 6 段式完整结构（角色、输入信息、工作步骤、输出格式、质量自检、约束与避坑），平均 553 字，并新增“什么时候用”“填写示例”“难度等级”和“使用技巧”。网页同步改版：详情页按段落显示长提示词、变量黄色高亮、一键复制完整提示词，新增「怎么用这些提示词」三步指引。
 - **2026-11-16**：新增 28 条（总数 690 条，旧版）。
 - **2026-11-09**：新增 25 条（总数 662 条，旧版）。
@@ -142,4 +168,4 @@ python3 -m http.server 8080
 
 ## English
 
-**AI Prompt Library · Professional Edition (Chinese)**: 102 original, in-depth Chinese prompts (avg. 553 Chinese characters) in 14 categories. Every prompt has six parts: role, inputs (`{{variables}}`), steps, output format, self-check, and constraints. Each one also comes with a scenario, a filled-in example, a level, and a usage tip. The site is a static single page with search, category filters, favorites (localStorage), dark mode, a mobile layout, and one-click copy. Live: https://812822586-droid.github.io/ai-prompts/
+**AI Prompt Library · Professional Edition (Chinese)**: 136 original, in-depth Chinese prompts (avg. 567 Chinese characters) in 18 categories, including 34 AI anime/video prompts (scenes, actions, camera moves, utilities), plus a 167-term bilingual camera & motion lexicon with search, group filters and one-click copy. Every prompt has six parts: role, inputs (`{{variables}}`), steps, output format, self-check, and constraints. Each one also comes with a scenario, a filled-in example, a level, and a usage tip. The site is a static single page with search, category filters, favorites (localStorage), dark mode, a mobile layout, and one-click copy. Live: https://812822586-droid.github.io/ai-prompts/

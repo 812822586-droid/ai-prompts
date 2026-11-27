@@ -73,6 +73,15 @@ mark.v{background:var(--var-bg);color:var(--var-text);border-radius:5px;padding:
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
 @media (max-width:720px){.guide{grid-template-columns:1fr}.hero h2{font-size:1.3rem}.brand p{display:none}.grid{grid-template-columns:1fr}.tools{top:57px}.btn .t{display:none}.mask{padding:0}.modal{border-radius:0;min-height:100%}.mh{border-radius:0}}
+/* lexicon */
+.lexlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.lx{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:4px}
+.lx .zh{font-weight:700}.lx .en{font-size:.82rem;color:var(--primary);font-family:ui-monospace,Menlo,Consolas,monospace}
+.lx .d{font-size:.82rem;color:var(--muted)}.lx .g{font-size:.7rem;color:var(--muted)}
+.lx .bt{display:flex;gap:6px;margin-top:4px}.lx .bt button{flex:1;border:1px solid var(--border);background:var(--chip);color:var(--text);border-radius:8px;padding:4px 6px;font-size:.78rem;cursor:pointer}
+.lx .bt button:hover{border-color:var(--primary);color:var(--primary)}
+.lexnote{font-size:.85rem;color:var(--muted);margin:0 0 10px}
+.herolex{margin-top:14px;font-size:.92rem}.herolex button{margin-left:6px}
 </style>
 </head>
 <body>
@@ -80,6 +89,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   <div class="logo">AI</div>
   <div class="brand"><h1>AI 提示词大全 · 深度专业版</h1><p>每条都是能直接用的完整专业提示词</p></div>
   <div class="acts">
+    <button class="btn" id="lexBtn" title="动作与运镜词库">📖 <span class="t">词库</span></button>
     <button class="btn" id="favBtn" title="只看收藏">★ <span class="t">收藏</span> <span id="favCount">0</span></button>
     <button class="btn" id="themeBtn" title="切换深色/浅色">☾ <span class="t">深色</span></button>
   </div>
@@ -87,7 +97,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
 <div class="wrap">
   <section class="hero">
     <h2>少而精：<span id="totalCount">0</span> 条深度专业提示词</h2>
-    <p class="sub">不是一句话提纲。每条 400–900 字，写清楚 AI 扮演谁、需要你提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。</p>
+    <p class="sub">不是一句话提纲。每条 450–950 字，写清楚 AI 扮演谁、需要你提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。</p>
     <div class="stats">
       <div class="stat"><b id="catCount">0</b>个分类</div>
       <div class="stat"><b id="avgLen">0</b>平均字数</div>
@@ -99,10 +109,11 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
       <div class="step"><span class="n">2</span><b>把 <mark class="v">{{变量}}</mark> 换成你的内容</b><p>黄色高亮的地方填上你的真实信息；不会填就留着，AI 会先问你。</p></div>
       <div class="step"><span class="n">3</span><b>发给 AI，再追问优化</b><p>粘贴到 DeepSeek、豆包、Kimi、ChatGPT 等，出结果后按「使用技巧」继续追问。</p></div>
     </div>
+    <p class="herolex">🎬 做 AI 视频？试试 <b>「动作与运镜词库」</b>：<span id="lexCount">150+</span> 个运镜、景别、动作、表情、光线、动漫风格、转场词，中英对照，一键复制。<button class="btn" id="lexBtn2">打开词库</button></p>
     <p class="struct">每条提示词都包含：<code>【角色】</code> <code>【输入信息】</code> <code>【工作步骤】</code> <code>【输出格式】</code> <code>【质量自检】</code> <code>【约束与避坑】</code></p>
   </section>
   <div class="tools">
-    <input id="q" class="search" type="search" placeholder="搜索：小红书、简历、周报、可灵、合同、减脂……" autocomplete="off" />
+    <input id="q" class="search" type="search" placeholder="搜索：小红书、简历、周报、可灵、动漫、运镜、合同……" autocomplete="off" />
     <div class="chips" id="chips"></div>
   </div>
   <div class="meta" id="meta"></div>
@@ -130,8 +141,21 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
     </div>
   </div>
 </div>
+<div class="mask" id="lexMask" role="dialog" aria-modal="true" aria-label="动作与运镜词库">
+  <div class="modal">
+    <div class="mh">
+      <h2>📖 动作与运镜词库</h2>
+      <p class="lexnote">写 AI 视频提示词时，把这些词拼进去：<b>主体 + 动作 + 场景 + 运镜 + 光线 + 风格</b>。中文适合可灵、即梦、海螺、万相；英文适合 Runway、Vidu、Veo 等。</p>
+      <input id="lq" class="search" type="search" placeholder="搜索：推镜头、slow motion、逆光、赛璐璐……" autocomplete="off" />
+      <div class="chips" id="lchips"></div>
+      <button class="mclose" id="lexClose" aria-label="关闭">×</button>
+    </div>
+    <div class="mb"><div class="meta" id="lmeta"></div><div class="lexlist" id="llist"></div></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script src="prompts-data.js"></script>
+<script src="lexicon-data.js"></script>
 <script>
 (function(){
   var data = window.PROMPT_DATA || [];
@@ -222,6 +246,39 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   renderChips();renderGrid();
   function fromHash(){if(!location.hash)return;var d0=data.find(function(x){return '#'+x.id===location.hash});if(d0&&current!==d0)openModal(d0)}
   window.addEventListener('hashchange',fromHash);fromHash();
+})();
+</script>
+<script>
+(function(){
+  var L=window.LEXICON||[],g='全部',kw='';
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function tip(t){var el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('show')},1400)}
+  function cp(t){
+    function ok(){tip('已复制：'+t)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,function(){fb(t)})}else fb(t);
+    function fb(s){var a=document.createElement('textarea');a.value=s;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);r?ok():tip('复制失败，请长按文字复制')}
+  }
+  var groups=['全部'];L.forEach(function(x){if(groups.indexOf(x.g)<0)groups.push(x.g)});
+  $('lexCount').textContent=L.length;
+  function chips(){$('lchips').innerHTML=groups.map(function(c){var n=c==='全部'?L.length:L.filter(function(x){return x.g===c}).length;return '<button class="chip'+(c===g?' on':'')+'" data-lg="'+esc(c)+'">'+esc(c)+'<small>'+n+'</small></button>'}).join('')}
+  function list(){
+    var k=kw.toLowerCase();
+    var r=L.filter(function(x){return (g==='全部'||x.g===g)&&(!k||(x.zh+' '+x.en+' '+x.d+' '+x.g).toLowerCase().indexOf(k)>=0)});
+    $('lmeta').textContent='共 '+r.length+' 个词';
+    $('llist').innerHTML=r.map(function(x){var i=L.indexOf(x);return '<div class="lx"><span class="g">'+esc(x.g)+'</span><span class="zh">'+esc(x.zh)+'</span><span class="en">'+esc(x.en)+'</span><span class="d">'+esc(x.d)+'</span><div class="bt"><button data-c="zh" data-i="'+i+'">复制中文</button><button data-c="en" data-i="'+i+'">复制英文</button></div></div>'}).join('')||'<p class="lexnote">没有找到，换个词试试。</p>';
+  }
+  function open(){$('lexMask').classList.add('open');document.body.style.overflow='hidden';chips();list()}
+  function close(){$('lexMask').classList.remove('open');document.body.style.overflow='';if(location.hash==='#lexicon')history.replaceState(null,'',location.pathname+location.search)}
+  $('lexBtn').addEventListener('click',open);$('lexBtn2').addEventListener('click',open);
+  $('lexClose').addEventListener('click',close);
+  $('lexMask').addEventListener('click',function(e){if(e.target===this)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('lexMask').classList.contains('open'))close()});
+  $('lchips').addEventListener('click',function(e){var b=e.target.closest('[data-lg]');if(b){g=b.getAttribute('data-lg');chips();list()}});
+  $('lq').addEventListener('input',function(e){kw=e.target.value.trim();list()});
+  $('llist').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(b){var x=L[+b.getAttribute('data-i')];cp(x[b.getAttribute('data-c')])}});
+  function fh(){if(location.hash==='#lexicon')open()}
+  window.addEventListener('hashchange',fh);fh();
 })();
 </script>
 </body>
