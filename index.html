@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="description" content="AI 提示词大全 · 深度专业版：100+ 条原创中文专业提示词，每条都包含角色、输入信息、工作步骤、输出格式、质量自检、约束与避坑六个部分。覆盖小红书、抖音、闲鱼电商、本地商家服务、职场、求职、学习、AI 绘画与视频等场景。" />
+<meta name="description" content="AI 提示词大全 · 深度专业版：100+ 条原创中文专业提示词，每条都包含角色、输入信息、工作步骤、输出格式、质量自检、约束与避坑六个部分。覆盖小红书、抖音、闲鱼、本地商家营销、AI智能体、提示词工程、职场、求职、学习、AI 绘画与视频等场景。可筛选精选提示词。" />
 <meta name="theme-color" content="#4f46e5" />
 <title>AI 提示词大全 · 深度专业版</title>
 <style>
@@ -43,7 +43,12 @@ header{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:co
 .bdg{font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .bdg.cat{background:var(--primary-soft);color:var(--primary)}
 .lv-入门{background:#dcfce7;color:#166534}.lv-进阶{background:#e0f2fe;color:#075985}.lv-专业{background:#fce7f3;color:#9d174d}
+.bdg.star{background:#fef3c7;color:#92400e}
+.bdg.new{background:#dbeafe;color:#1e40af}
 [data-theme=dark] .lv-入门{background:#14532d;color:#bbf7d0}[data-theme=dark] .lv-进阶{background:#0c4a6e;color:#bae6fd}[data-theme=dark] .lv-专业{background:#831843;color:#fbcfe8}
+[data-theme=dark] .bdg.star{background:#78350f;color:#fde68a}
+[data-theme=dark] .bdg.new{background:#1e3a8a;color:#bfdbfe}
+.card.is-star{border-color:color-mix(in srgb,#f59e0b 45%,var(--border))}
 .card .sc{margin:0;font-size:.88rem;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted)}
 .card .ft .open{color:var(--primary);font-weight:600}
@@ -90,6 +95,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   <div class="brand"><h1>AI 提示词大全 · 深度专业版</h1><p>每条都是能直接用的完整专业提示词</p></div>
   <div class="acts">
     <button class="btn" id="lexBtn" title="动作与运镜词库">📖 <span class="t">词库</span></button>
+    <button class="btn" id="starBtn" title="只看精选">✨ <span class="t">精选</span> <span id="starCount">0</span></button>
     <button class="btn" id="favBtn" title="只看收藏">★ <span class="t">收藏</span> <span id="favCount">0</span></button>
     <button class="btn" id="themeBtn" title="切换深色/浅色">☾ <span class="t">深色</span></button>
   </div>
@@ -97,11 +103,13 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
 <div class="wrap">
   <section class="hero">
     <h2>少而精：<span id="totalCount">0</span> 条深度专业提示词</h2>
-    <p class="sub">不是一句话提纲。每条 450–950 字，写清楚 AI 扮演谁、需要你提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。</p>
+    <p class="sub">不是一句话提纲。每条 450–950 字，写清楚 AI 扮演谁、需要你提供什么、按什么步骤做、输出成什么样、怎么自检、哪些坑不能踩。想先看最好用的，点右上角「✨ 精选」；带「新增」标记的是本批补上的本地商家、智能体和决策效率提示词。</p>
     <div class="stats">
       <div class="stat"><b id="catCount">0</b>个分类</div>
       <div class="stat"><b id="avgLen">0</b>平均字数</div>
       <div class="stat"><b>6</b>段固定结构</div>
+      <div class="stat"><b id="starStat">0</b>条精选</div>
+      <div class="stat"><b id="newStat">0</b>条本批新增</div>
     </div>
     <h3 style="margin:18px 0 8px;font-size:1.05rem">怎么用这些提示词</h3>
     <div class="guide">
@@ -113,12 +121,12 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
     <p class="struct">每条提示词都包含：<code>【角色】</code> <code>【输入信息】</code> <code>【工作步骤】</code> <code>【输出格式】</code> <code>【质量自检】</code> <code>【约束与避坑】</code></p>
   </section>
   <div class="tools">
-    <input id="q" class="search" type="search" placeholder="搜索：小红书、简历、周报、可灵、动漫、运镜、合同……" autocomplete="off" />
+    <input id="q" class="search" type="search" placeholder="搜索：小红书、简历、周报、团购、扣子、决策、可灵、运镜……" autocomplete="off" />
     <div class="chips" id="chips"></div>
   </div>
   <div class="meta" id="meta"></div>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">没有找到匹配的提示词，换个关键词试试。</div>
+  <div class="empty" id="empty">没有找到匹配的提示词，换个关键词，或取消「只看精选 / 收藏」再试。</div>
   <footer>开源项目 · <a href="https://github.com/812822586-droid/ai-prompts" target="_blank" rel="noopener">GitHub 仓库</a> · 内容为原创中文提示词，MIT 协议<br>法律、医疗、理财类提示词仅供参考，不能替代专业人士意见。</footer>
 </div>
 <div class="mask" id="mask" role="dialog" aria-modal="true">
@@ -162,7 +170,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   var $ = function(id){return document.getElementById(id)};
   var FAV='aiPromptsFavV2', THEME='aiPromptsTheme';
   var favs = new Set(JSON.parse(localStorage.getItem(FAV)||'[]'));
-  var cat='全部', onlyFav=false, q='', current=null;
+  var cat='全部', onlyFav=false, onlyStar=false, q='', current=null;
   var cats=[]; data.forEach(function(d){ if(cats.indexOf(d.category)<0) cats.push(d.category); });
   function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function hl(s){return esc(s).replace(/\{\{([^}]+)\}\}/g,'<mark class="v">{{$1}}</mark>')}
@@ -179,6 +187,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   function match(d){
     if(cat!=='全部'&&d.category!==cat) return false;
     if(onlyFav&&!favs.has(d.id)) return false;
+    if(onlyStar&&!d.featured) return false;
     if(!q) return true;
     var hay=(d.title+' '+d.category+' '+d.tags.join(' ')+' '+d.scenario+' '+d.prompt).toLowerCase();
     return q.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
@@ -186,12 +195,13 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   function renderGrid(){
     var list=data.filter(match);
     $('grid').innerHTML=list.map(function(d){
-      return '<article class="card" data-open="'+d.id+'"><div class="top"><h3>'+esc(d.title)+'</h3><button class="fav'+(favs.has(d.id)?' on':'')+'" data-fav="'+d.id+'" title="收藏">'+(favs.has(d.id)?'★':'☆')+'</button></div>'+
-      '<div class="badges"><span class="bdg cat">'+esc(d.category)+'</span><span class="bdg lv-'+esc(d.level)+'">'+esc(d.level)+'</span></div>'+
+      var marks=(d.featured?'<span class="bdg star">精选</span>':'')+(d.isNew?'<span class="bdg new">新增</span>':'');
+      return '<article class="card'+(d.featured?' is-star':'')+'" data-open="'+d.id+'"><div class="top"><h3>'+esc(d.title)+'</h3><button class="fav'+(favs.has(d.id)?' on':'')+'" data-fav="'+d.id+'" title="收藏">'+(favs.has(d.id)?'★':'☆')+'</button></div>'+
+      '<div class="badges"><span class="bdg cat">'+esc(d.category)+'</span><span class="bdg lv-'+esc(d.level)+'">'+esc(d.level)+'</span>'+marks+'</div>'+
       '<p class="sc">'+esc(d.scenario)+'</p><div class="ft"><span>约 '+len(d.prompt)+' 字 · '+esc(d.tags.slice(0,3).join(' / '))+'</span><span class="open">查看 →</span></div></article>';
     }).join('');
     $('empty').style.display=list.length?'none':'block';
-    $('meta').textContent='显示 '+list.length+' / '+data.length+' 条'+(onlyFav?'（只看收藏）':'');
+    $('meta').textContent='显示 '+list.length+' / '+data.length+' 条'+(onlyStar?'（只看精选）':'')+(onlyFav?'（只看收藏）':'');
   }
   function renderPrompt(p){
     return p.split('\n').map(function(line){
@@ -204,7 +214,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   function openModal(d){
     current=d;
     $('mTitle').textContent=d.title;
-    $('mBadges').innerHTML='<span class="bdg cat">'+esc(d.category)+'</span><span class="bdg lv-'+esc(d.level)+'">'+esc(d.level)+'</span>'+d.tags.map(function(t){return '<span class="bdg">#'+esc(t)+'</span>'}).join('');
+    $('mBadges').innerHTML='<span class="bdg cat">'+esc(d.category)+'</span><span class="bdg lv-'+esc(d.level)+'">'+esc(d.level)+'</span>'+(d.featured?'<span class="bdg star">精选</span>':'')+(d.isNew?'<span class="bdg new">新增</span>':'')+d.tags.map(function(t){return '<span class="bdg">#'+esc(t)+'</span>'}).join('');
     $('mScenario').textContent=d.scenario;
     $('mExample').innerHTML=esc(d.example).replace(/；/g,'；<br>');
     $('mTip').textContent=d.tip;
@@ -231,6 +241,7 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
     var f=e.target.closest('[data-fav]');if(f){e.stopPropagation();toggleFav(f.getAttribute('data-fav'));return}
     var o=e.target.closest('[data-open]');if(o){var d=data.find(function(x){return x.id===o.getAttribute('data-open')});if(d)openModal(d)}
   });
+  $('starBtn').addEventListener('click',function(){onlyStar=!onlyStar;this.classList.toggle('on',onlyStar);renderGrid()});
   $('favBtn').addEventListener('click',function(){onlyFav=!onlyFav;this.classList.toggle('on',onlyFav);renderGrid()});
   $('themeBtn').addEventListener('click',function(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')});
   $('mClose').addEventListener('click',closeModal);
@@ -238,7 +249,9 @@ footer{margin-top:40px;font-size:.82rem;color:var(--muted);text-align:center}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&current)closeModal()});
   $('mCopy').addEventListener('click',function(){if(current)copyText(current.prompt)});
   $('mFav').addEventListener('click',function(){if(current)toggleFav(current.id)});
+  var nStar=data.filter(function(d){return d.featured}).length, nNew=data.filter(function(d){return d.isNew}).length;
   $('totalCount').textContent=data.length;$('catCount').textContent=cats.length;
+  $('starStat').textContent=nStar;$('starCount').textContent=nStar;$('newStat').textContent=nNew;
   $('avgLen').textContent=data.length?Math.round(data.reduce(function(s,d){return s+len(d.prompt)},0)/data.length):0;
   saveFav();
   var st=localStorage.getItem(THEME)||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
